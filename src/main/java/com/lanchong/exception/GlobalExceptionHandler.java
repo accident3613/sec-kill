@@ -15,8 +15,8 @@ import java.util.List;
  * @program: SeckillProject
  * @description: 异常拦截返回
  **/
-@ControllerAdvice
-@ResponseBody
+@ControllerAdvice   //全局控制器异常
+@ResponseBody   // 这个类的方法返回值会自动序列化为JSON
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(value = Exception.class)

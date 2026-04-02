@@ -10,10 +10,11 @@ import javax.validation.ConstraintValidatorContext;
  * @program: SeckillProject
  * @description: 手机格式校验
  **/
-public class IsMobileValidator implements ConstraintValidator<IsMobile, String> {
-    private boolean required = false;
+public class IsMobileValidator implements ConstraintValidator<IsMobile, String> {  //<IsMobile, String>- 表示：
+                                                                                 // 校验 @IsMobile注解 ，校验的目标类型是 String
+    private boolean required = true;
 
-    public void initialize(IsMobile constraintAnnotation) {
+    public void initialize(IsMobile constraintAnnotation) {    //自动调用
 
         required = constraintAnnotation.required();
     }
@@ -22,7 +23,7 @@ public class IsMobileValidator implements ConstraintValidator<IsMobile, String> 
         if(required) {
             return ValidatorUtil.isMobile(value);
         }else {
-            if(StringUtils.isEmpty(value)) {
+            if(StringUtils.isEmpty(value)) {   //不会抛空异常
                 return true;
             }else {
                 return ValidatorUtil.isMobile(value);

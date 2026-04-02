@@ -6,7 +6,7 @@ package com.lanchong.redis;
  **/
 public class UserKey extends BasePrefix {
     //设置cookie过期时间
-    public static final int TOKEN_EXPIRE = 3600*24 * 2;
+    public static final int TOKEN_EXPIRE = 3600 * 2;
 
     private UserKey(String prefix) {
         super(prefix);

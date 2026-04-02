@@ -12,7 +12,7 @@ public class Result<T> {
     public boolean isSuccess(){
         return this.code == CodeMsg.SUCCESS.getCode();
     }
-    public static  <T> Result<T> success(T data){
+    public static  <T> Result<T> success(T data){  //static方法必须泛型
         return new Result<T>(data);
     }
     public static  <T> Result<T> error(CodeMsg codeMsg){

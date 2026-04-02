@@ -13,8 +13,8 @@ import org.springframework.stereotype.Repository;
 @Mapper
 public interface UserMapper {
     @Select("select * from user where phone = #{phone} and password = #{password} ")
-    User selectByPhoneAndPassword(@Param("phone") String phone , @Param("password") String password);
+    User selectByPhoneAndPassword( String phone ,  String password);
 
     @Select("select * from user where phone = #{phone} ")
-    User checkPhone(@Param("phone") String phone );
+    User checkPhone( String phone );
 }

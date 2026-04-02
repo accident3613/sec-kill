@@ -40,8 +40,8 @@ public class UserServiceImpl implements UserService {
         }
         String dbPwd= user.getPassword();
         String saltDB = user.getSalt();
-        String calcPass = MD5Util.formPassToDBPass(loginParam.getPassword(), saltDB);
-        if(!StringUtils.equals(dbPwd , calcPass)){
+        String calcPass = MD5Util.formPassToDBPass(loginParam.getPassword(), saltDB);   //将前端传来的密码进行MD5加密
+        if(!StringUtils.equals(dbPwd , calcPass)){        //将加密后的密码和数据库密码对比
             throw new GlobalException(CodeMsg.PASSWORD_ERROR);
         }
         user.setPassword(StringUtils.EMPTY);
